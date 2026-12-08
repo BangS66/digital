@@ -1,0 +1,3 @@
+import {json,isAdmin,clean} from '../_utils.js';
+export async function onRequestGet({request,env}){if(!await isAdmin(request,env.SESSION_SECRET))return json({error:'Unauthorized'},401);const {results}=await env.DB.prepare('SELECT id,name,created_at FROM guests ORDER BY name COLLATE NOCASE').all();return json({guests:results});}
+export async function onRequestPost({request,env}){if(!await isAdmin(request,env.SESSION_SECRET))return json({error:'Unauthorized'},401);let b={};try{b=await request.json()}catch{}const name=clean(b.name,100);if(!name)return json({error:'Nama tamu wajib diisi.'},400);const res=await env.DB.prepare('INSERT INTO guests(name) VALUES(?)').bind(name).run();return json({id:res.meta.last_row_id,name,message:'Tamu berhasil ditambahkan.'},201);}
