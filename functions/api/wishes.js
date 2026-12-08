@@ -1,3 +1,0 @@
-import {json,clean,isAdmin} from './_utils.js';
-export async function onRequestGet({env}){const {results}=await env.DB.prepare('SELECT name,message,created_at FROM wishes WHERE approved=1 ORDER BY id DESC LIMIT 50').all();return json({wishes:results});}
-export async function onRequestPost({request,env}){let b={};try{b=await request.json()}catch{}const name=clean(b.name,100),message=clean(b.message,1000);if(!name||!message)return json({error:'Nama dan ucapan wajib diisi.'},400);await env.DB.prepare('INSERT INTO wishes(name,message,approved) VALUES(?,?,1)').bind(name,message).run();return json({message:'Terima kasih atas doa dan ucapan baiknya.'},201);}

@@ -1,3 +1,0 @@
-import {json,isAdmin,clean} from '../_utils.js';
-export async function onRequestPut({request,env,params}){if(!await isAdmin(request,env.SESSION_SECRET))return json({error:'Unauthorized'},401);let b={};try{b=await request.json()}catch{}const name=clean(b.name,100);if(!name)return json({error:'Nama wajib diisi.'},400);await env.DB.prepare('UPDATE guests SET name=? WHERE id=?').bind(name,params.id).run();return json({message:'Nama tamu diperbarui.'});}
-export async function onRequestDelete({request,env,params}){if(!await isAdmin(request,env.SESSION_SECRET))return json({error:'Unauthorized'},401);await env.DB.prepare('DELETE FROM guests WHERE id=?').bind(params.id).run();return json({message:'Tamu dihapus.'});}

@@ -1,2 +1,0 @@
-import {json,clean} from './_utils.js';
-export async function onRequestPost({request,env}){let b={};try{b=await request.json()}catch{}const name=clean(b.name,100),attendance=clean(b.attendance,20),guests=Math.max(1,Math.min(5,Number(b.guests)||1));if(!name||!['Hadir','Tidak hadir'].includes(attendance))return json({error:'Nama dan konfirmasi kehadiran wajib diisi.'},400);await env.DB.prepare('INSERT INTO rsvps(name,attendance,guest_count) VALUES(?,?,?)').bind(name,attendance,guests).run();return json({message:'Terima kasih, konfirmasi kehadiran Anda sudah tersimpan.'},201);}
