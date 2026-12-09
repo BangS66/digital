@@ -1,22 +1,12 @@
-# Undangan Pernikahan Rozikin & Reva
+# Undangan Pernikahan Digital — Achmad Rozikin & Reva Dwi Anggun Prasasti
 
-Desain terinspirasi dari video referensi: cover undangan berbingkai, ilustrasi ornamen bunga dan kupu-kupu, transisi lembut, galeri foto, dan kartu jadwal. Palet disesuaikan dengan foto pasangan: emerald/deep green, sage, ivory, champagne gold, dan cokelat gebyok.
+Website undangan pernikahan digital siap deploy ke Cloudflare Workers Static Assets (`wrangler.toml` sudah disertakan).
 
-## Jadwal
-- Senin, 21 Desember 2026
-- Akad nikah: 08.00 WIB
-- Resepsi: 12.00 WIB sampai selesai
-- Lokasi: Kediaman Mempelai Wanita
-- Maps: https://maps.app.goo.gl/X5MnBGxSFd5fU5DA7
+## Fitur Utama
+- **Palet Warna Harmonis:** Warm Ivory (`#F6F1E7`), Deep Olive (`#4A5D36`), Forest Green (`#1F3022`), Teak Wood (`#4E2A16`), dan Antique Gold (`#C69B3E`).
+- **Animasi Sampul & Pembuka 6-Beat:** Elemen muncul dan terbentuk satu per satu (latar Joglo *zoom-out*, ukiran sudut & bunga hydrangea mekar, lentera turun berayun, kupu-kupu melayang, tipografi berurutan, dan Gunungan kayu jati masuk dari samping).
+- **Transisi Scroll Smooth:** Setiap perpindahan halaman dan kartu hadir bertahap dengan efek parallax halus, navigasi cepat samping, serta partikel cahaya keemasan.
+- **Link Tamu Personal:** Tambahkan parameter `?to=Nama+Tamu` pada URL undangan.
 
-## Nama tamu
-Gunakan `?to=Nama+Tamu`, misalnya `https://digital.sinot8787.workers.dev/?to=Budi`.
-
-## Deploy pada Worker yang sudah ada
-- Repository: BangS66/digital
-- Build command: kosong
-- Deploy command: `npx wrangler deploy`
-- Root: `/`
-- File `wrangler.toml` memakai Cloudflare Static Assets. Tidak memakai database.
-
-Upload semua isi folder ini ke root repository GitHub.
+## Deploy
+Upload seluruh isi folder ini ke root repository GitHub atau jalankan `npx wrangler deploy`.

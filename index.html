@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta name="theme-color" content="#1F3022">
+<meta name="description" content="Undangan Pernikahan Achmad Rozikin & Reva Dwi Anggun Prasasti. Senin, 21 Desember 2026 — Akad Nikah 08.00 WIB, Resepsi 12.00 WIB s/d Selesai.">
+<meta property="og:title" content="The Wedding of Rozikin & Reva">
+<meta property="og:description" content="Senin, 21 Desember 2026 · Kediaman Mempelai Wanita, Gowah, Blimbing, Paciran, Lamongan.">
+<meta property="og:image" content="/assets/og-cover.jpg">
+<title>The Wedding of Rozikin &amp; Reva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="bokehCanvas" aria-hidden="true"></canvas>
+
+<main class="viewport-frame" id="appRoot">
+  <div class="progress-rail" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <button class="music-fab" id="musicBtn" type="button" aria-label="Putar atau jeda musik latar" title="Musik Latar">
+    <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>
+    <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+  </button>
+
+  <nav class="quick-nav" id="quickNav" aria-label="Navigasi bagian undangan">
+    <a href="#heroStage" data-target="heroStage" class="active"><span>Sampul</span></a>
+    <a href="#coupleStage" data-target="coupleStage"><span>Mempelai</span></a>
+    <a href="#dateStage" data-target="dateStage"><span>Tanggal</span></a>
+    <a href="#eventStage" data-target="eventStage"><span>Acara</span></a>
+    <a href="#galleryStage" data-target="galleryStage"><span>Galeri</span></a>
+    <a href="#giftStage" data-target="giftStage"><span>Hadiah</span></a>
+    <a href="#closingStage" data-target="closingStage"><span>Doa</span></a>
+  </nav>
+
+  <!-- ==================== 1. COVER GATE (TERBENTUK SATU PER SATU SAAT DIBUKA) ==================== -->
+  <section class="cover-gate" id="coverGate" aria-label="Sampul Undangan">
+    <div class="cover-bg">
+      <img src="assets/photo-couple-lantern.webp" alt="Rozikin dan Reva memegang lentera">
+    </div>
+    <div class="cover-vignette"></div>
+
+    <!-- Corner Botanical & Lantern Assembly -->
+    <img src="assets/flora-top-wood.webp" class="c-layer c-corner-tl" alt="" aria-hidden="true">
+    <img src="assets/flora-top-wood.webp" class="c-layer c-corner-tr" alt="" aria-hidden="true">
+    <img src="assets/lentera.webp" class="c-layer c-lantern-l" alt="" aria-hidden="true">
+    <img src="assets/lentera.webp" class="c-layer c-lantern-r" alt="" aria-hidden="true">
+    <img src="assets/butterfly-pair.webp" class="c-layer c-butterfly" alt="" aria-hidden="true">
+
+    <div class="cover-inner">
+      <p class="c-seq c-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="c-seq c-kicker">THE WEDDING OF</p>
+
+      <div class="c-seq c-arch-wrap">
+        <div class="c-arch-frame">
+          <img src="assets/photo-couple-hug.webp" alt="Potret Achmad Rozikin dan Reva Dwi Anggun Prasasti">
+        </div>
+        <img src="assets/gunungan-user.webp" class="c-arch-gunungan-l" alt="" aria-hidden="true">
+        <img src="assets/gunungan-user.webp" class="c-arch-gunungan-r" alt="" aria-hidden="true">
+      </div>
+
+      <h1 class="c-seq c-title">Rozikin <span>&amp;</span> Reva</h1>
+      <div class="c-seq c-divider"><i></i><span>❦</span><i></i></div>
+      <p class="c-seq c-date">SENIN, 21 DESEMBER 2026</p>
+
+      <div class="c-seq c-guest-card">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestName">Tamu Undangan</strong>
+      </div>
+
+      <button class="c-seq c-open-btn" id="openBtn" type="button">
+        <span>Buka Undangan</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <img src="assets/flora-bottom-center.webp" class="c-layer c-bottom-floral" alt="" aria-hidden="true">
+  </section>
+
+  <!-- ==================== 2. CINEMATIC HERO STAGE (6-BEAT ASSEMBLY) ==================== -->
+  <section class="hero-stage" id="heroStage">
+    <!-- Beat 1: Full-bleed Joglo scene zoom-out -->
+    <div class="joglo-backdrop">
+      <img src="assets/bg-joglo-clean.webp" alt="Rumah Joglo Adat Jawa">
+    </div>
+    <div class="hero-sky-veil"></div>
+
+    <!-- Beat 2: Carved wood & floral top corners assemble from corners -->
+    <div class="layer-anchor top-left">
+      <img src="assets/flora-top-wood.webp" class="anim-flora-tl" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor top-right">
+      <img src="assets/flora-top-wood.webp" class="anim-flora-tr" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Beat 3: Hanging warm lanterns drop & sway gently -->
+    <div class="layer-anchor lantern-left">
+      <img src="assets/lentera.webp" class="anim-lantern-l" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor lantern-right">
+      <img src="assets/lentera.webp" class="anim-lantern-r" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Beat 4: Pair of golden butterflies glide in -->
+    <div class="layer-anchor butterfly-hero">
+      <img src="assets/butterfly-pair.webp" class="anim-butterfly-pair" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Beat 5: Hero typography emerges sequentially -->
+    <div class="hero-center-copy">
+      <p class="h-seq h-1 bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="h-seq h-2 kicker">WALIMATUL &lsquo;URUSY</p>
+      <h2 class="h-seq h-3 names">Rozikin <span>&amp;</span> Reva</h2>
+      <div class="h-seq h-4 line-orn"><i></i><b>❦</b><i></i></div>
+      <p class="h-seq h-5 sub">Senin, 21 Desember 2026 &middot; Paciran, Lamongan</p>
+      <a href="#coupleStage" class="h-seq h-6 scroll-cue" aria-label="Gulir ke bawah">
+        <span>GULIR KE BAWAH</span>
+        <i></i>
+      </a>
+    </div>
+
+    <!-- Beat 6: Gunungan Jati slide in from flanks + Foreground botanicals bloom -->
+    <div class="layer-anchor gunungan-left">
+      <img src="assets/gunungan-hd.webp" class="anim-gunungan-l" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor gunungan-right">
+      <img src="assets/gunungan-user.webp" class="anim-gunungan-r" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor bottom-left">
+      <img src="assets/flora-bottom-corner.webp" class="anim-flora-bl" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor bottom-right">
+      <img src="assets/flora-bottom-corner.webp" class="anim-flora-br" alt="" aria-hidden="true">
+    </div>
+    <div class="layer-anchor bottom-center">
+      <img src="assets/flora-bottom-center.webp" class="anim-flora-bc" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- ==================== 3. PORTRAIT ARCH & AYAT SUCI ==================== -->
+  <section class="panel panel-ivory" id="coupleStage" data-panel>
+    <div class="panel-inner">
+      <div class="arch-showcase reveal-scale">
+        <img src="assets/flora-top-hd.webp" class="arch-garland-tl" alt="" aria-hidden="true">
+        <img src="assets/flora-top-hd.webp" class="arch-garland-tr" alt="" aria-hidden="true">
+        <div class="arch-frame-main">
+          <img src="assets/photo-couple-hug.webp" alt="Achmad Rozikin dan Reva Dwi Anggun Prasasti">
+        </div>
+        <img src="assets/butterfly-single.webp" class="arch-butterfly" alt="" aria-hidden="true">
+        <img src="assets/flora-bottom-center.webp" class="arch-bouquet" alt="" aria-hidden="true">
+      </div>
+
+      <div class="verse-box reveal-up" style="--d:120ms">
+        <span class="eyebrow">QS. AR-RUM : 21</span>
+        <p class="arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+        <p class="quote">&ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;</p>
+      </div>
+
+      <div class="couple-header reveal-up" style="--d:180ms">
+        <span class="eyebrow">ASSALAMUALAIKUM WR. WB.</span>
+        <h3>Mempelai Berbahagia</h3>
+        <p>Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:</p>
+      </div>
+
+      <div class="couple-grid">
+        <article class="person-card reveal-left" style="--d:100ms">
+          <img src="assets/gunungan-user.webp" class="card-wm" alt="" aria-hidden="true">
+          <div class="oval-portrait">
+            <img src="assets/photo-groom.webp" alt="Achmad Rozikin">
+          </div>
+          <span class="role-badge">MEMPELAI PRIA</span>
+          <h4>Achmad Rozikin</h4>
+          <div class="card-sep"><i></i><span>❦</span><i></i></div>
+          <p class="parent-title">Putra dari</p>
+          <p class="parent-names">Bapak Kastunggal (Alm.)<br><span>&amp;</span><br>Ibu Fadillah</p>
+        </article>
+
+        <div class="couple-ampersand reveal-scale" style="--d:180ms" aria-hidden="true">&amp;</div>
+
+        <article class="person-card reveal-right" style="--d:220ms">
+          <img src="assets/gunungan-user.webp" class="card-wm" alt="" aria-hidden="true">
+          <div class="oval-portrait">
+            <img src="assets/photo-bride.webp" alt="Reva Dwi Anggun Prasasti">
+          </div>
+          <span class="role-badge">MEMPELAI WANITA</span>
+          <h4>Reva Dwi Anggun Prasasti</h4>
+          <div class="card-sep"><i></i><span>❦</span><i></i></div>
+          <p class="parent-title">Putri dari</p>
+          <p class="parent-names">Bapak Abdul Kholiq (Alm.)<br><span>&amp;</span><br>Ibu Sami</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SAVE THE DATE (FULL-BLEED LANTERN & FROSTED GLASS) ==================== -->
+  <section class="panel panel-bleed" id="dateStage" data-panel>
+    <div class="bleed-bg">
+      <img src="assets/photo-couple-lantern.webp" alt="Rozikin dan Reva memegang lentera">
+    </div>
+    <div class="bleed-overlay"></div>
+
+    <div class="panel-inner bleed-content">
+      <img src="assets/lentera.webp" class="bleed-lantern reveal-down" alt="" aria-hidden="true">
+      <span class="eyebrow light reveal-up" style="--d:80ms">SAVE THE DATE</span>
+      <h3 class="bleed-title reveal-up" style="--d:140ms">Menuju Hari Bahagia</h3>
+      <p class="bleed-date reveal-up" style="--d:200ms">SENIN, 21 DESEMBER 2026</p>
+
+      <div class="glass-countdown reveal-scale" style="--d:260ms">
+        <div class="cd-item"><b id="cdDays">00</b><span>Hari</span></div>
+        <div class="cd-item"><b id="cdHours">00</b><span>Jam</span></div>
+        <div class="cd-item"><b id="cdMins">00</b><span>Menit</span></div>
+        <div class="cd-item"><b id="cdSecs">00</b><span>Detik</span></div>
+      </div>
+
+      <a class="cal-btn reveal-up" style="--d:320ms" target="_blank" rel="noopener"
+         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Achmad+Rozikin+%26+Reva+Dwi+Anggun+Prasasti&dates=20261221T010000Z/20261221T080000Z&details=Akad+Nikah+08.00+WIB+%7C+Resepsi+12.00+WIB+-+Selesai&location=Gowah%2C+Blimbing%2C+Kec.+Paciran%2C+Kabupaten+Lamongan%2C+Jawa+Timur+62264">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Simpan ke Google Kalender</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 5. RANGKAIAN ACARA & LOKASI (OVAL CAPSULES) ==================== -->
+  <section class="panel panel-ivory" id="eventStage" data-panel>
+    <img src="assets/flora-top-hd.webp" class="section-corner-tl" alt="" aria-hidden="true">
+    <img src="assets/flora-top-hd.webp" class="section-corner-tr" alt="" aria-hidden="true">
+
+    <div class="panel-inner">
+      <div class="section-head reveal-up">
+        <span class="eyebrow">RANGKAIAN ACARA</span>
+        <h3>Waktu &amp; Tempat</h3>
+        <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+      </div>
+
+      <div class="capsule-grid">
+        <article class="oval-capsule reveal-left" style="--d:100ms">
+          <img src="assets/flora-bottom-center.webp" class="capsule-top-flower" alt="" aria-hidden="true">
+          <span class="cap-tag">ACARA PERTAMA</span>
+          <h4>Akad Nikah</h4>
+          <div class="cap-line"></div>
+          <p class="cap-day">Senin, 21 Desember 2026</p>
+          <p class="cap-time">Pukul 08.00 WIB</p>
+          <p class="cap-place">Kediaman Mempelai Wanita</p>
+          <p class="cap-addr">Gowah, Blimbing, Kec. Paciran,<br>Kabupaten Lamongan, Jawa Timur 62264</p>
+          <a class="map-btn" href="https://maps.app.goo.gl/X5MnBGxSFd5fU5DA7?g_st=aw" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            <span>Buka Google Maps</span>
+          </a>
+        </article>
+
+        <article class="oval-capsule reveal-right" style="--d:200ms">
+          <img src="assets/flora-bottom-center.webp" class="capsule-top-flower" alt="" aria-hidden="true">
+          <span class="cap-tag">ACARA KEDUA</span>
+          <h4>Resepsi Pernikahan</h4>
+          <div class="cap-line"></div>
+          <p class="cap-day">Senin, 21 Desember 2026</p>
+          <p class="cap-time">Pukul 12.00 WIB &ndash; Selesai</p>
+          <p class="cap-place">Kediaman Mempelai Wanita</p>
+          <p class="cap-addr">Gowah, Blimbing, Kec. Paciran,<br>Kabupaten Lamongan, Jawa Timur 62264</p>
+          <a class="map-btn" href="https://maps.app.goo.gl/X5MnBGxSFd5fU5DA7?g_st=aw" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            <span>Buka Google Maps</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="dresscode-card reveal-up" style="--d:240ms">
+        <span class="eyebrow">NUANSA BUSANA</span>
+        <h4>Dresscode Tamu</h4>
+        <p>Kami sangat berbahagia apabila tamu berkenan mengenakan busana bernuansa lembut yang selaras dengan acara:</p>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#F6F1E7"></i><span>Ivory</span></div>
+          <div class="swatch"><i style="background:#4A5D36"></i><span>Olive</span></div>
+          <div class="swatch"><i style="background:#8E9B77"></i><span>Sage</span></div>
+          <div class="swatch"><i style="background:#C69B3E"></i><span>Gold</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. GALERI MOMEN BAHAGIA ==================== -->
+  <section class="panel panel-cream" id="galleryStage" data-panel>
+    <div class="panel-inner">
+      <div class="section-head reveal-up">
+        <span class="eyebrow">OUR MOMENTS</span>
+        <h3>Galeri Kebahagiaan</h3>
+        <p>Langkah awal menyatukan dua keluarga dalam ikatan suci penuh berkah.</p>
+      </div>
+
+      <div class="gallery-mosaic">
+        <figure class="g-card g-tall reveal-scale" style="--d:80ms">
+          <img src="assets/photo-couple-lantern.webp" alt="Rozikin dan Reva bersama lentera">
+          <figcaption>Cahaya Doa &amp; Harapan</figcaption>
+        </figure>
+        <figure class="g-card reveal-up" style="--d:140ms">
+          <img src="assets/photo-groom.webp" alt="Achmad Rozikin">
+          <figcaption>Achmad Rozikin</figcaption>
+        </figure>
+        <figure class="g-card reveal-up" style="--d:200ms">
+          <img src="assets/photo-bride.webp" alt="Reva Dwi Anggun Prasasti">
+          <figcaption>Reva Dwi Anggun Prasasti</figcaption>
+        </figure>
+        <figure class="g-card g-wide reveal-scale" style="--d:240ms">
+          <img src="assets/photo-couple-hug.webp" alt="Potret kebersamaan Rozikin dan Reva">
+          <figcaption>Dua Hati, Satu Tujuan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6B. LOVE GIFT / TANDA KASIH ==================== -->
+  <section class="panel panel-gift" id="giftStage" data-panel>
+    <img src="assets/flora-top-wood.webp" class="gift-corner-tl" alt="" aria-hidden="true">
+    <img src="assets/flora-top-wood.webp" class="gift-corner-tr" alt="" aria-hidden="true">
+
+    <div class="panel-inner gift-inner">
+      <div class="gift-head">
+        <div class="gift-icon-wrap reveal-down">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 7h-2.18A3 3 0 0 0 15 3a2.95 2.95 0 0 0-3 1.76A2.95 2.95 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2ZM15 5a1 1 0 0 1 0 2h-2V6a1 1 0 0 1 1-1h1ZM9 5h1a1 1 0 0 1 1 1v1H9a1 1 0 0 1 0-2Zm-5 5V9h7v1H4Zm2 2h5v7H6v-7Zm12 7h-5v-7h5v7Zm2-9h-7V9h7v1Z"/>
+          </svg>
+        </div>
+        <h3 class="gift-title reveal-up" style="--d:80ms">Love Gift</h3>
+        <p class="gift-desc reveal-up" style="--d:140ms">Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:</p>
+      </div>
+
+      <div class="gift-cards">
+        <article class="gift-card reveal-left" style="--d:160ms">
+          <img src="assets/gunungan-hd.webp" class="gift-card-wm" alt="" aria-hidden="true">
+          <img src="assets/flora-top-hd.webp" class="gift-card-floral" alt="" aria-hidden="true">
+          <div class="gift-card-top">
+            <span class="gift-chip" aria-hidden="true"></span>
+            <svg class="bni-logo" viewBox="0 0 132 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bank BNI">
+              <path d="M12 31.5C21 20.5 34 11.5 47 9.5C37 14 27 22 21 31.5H12Z" fill="#F15A23"/>
+              <path d="M22.5 31.5C29.5 22.5 39 15.5 49 13C41.5 18.2 34.5 24.5 30 31.5H22.5Z" fill="#F7941D"/>
+              <text x="52" y="30" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="-0.5" fill="#005E6A">BNI</text>
+            </svg>
+          </div>
+          <div class="gift-card-info">
+            <p class="gift-bank">Bank BNI</p>
+            <p class="gift-num">No. Rekening <strong>1913253641</strong></p>
+            <p class="gift-owner">a.n <strong>Reva Dwi Anggun Prasasti</strong></p>
+          </div>
+          <button class="copy-btn" type="button" data-copy="1913253641" data-label="BNI a.n Reva Dwi Anggun Prasasti">
+            <span class="copy-text">Salin Nomor</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </article>
+
+        <article class="gift-card reveal-right" style="--d:240ms">
+          <img src="assets/gunungan-hd.webp" class="gift-card-wm" alt="" aria-hidden="true">
+          <img src="assets/flora-top-hd.webp" class="gift-card-floral" alt="" aria-hidden="true">
+          <div class="gift-card-top">
+            <span class="gift-chip" aria-hidden="true"></span>
+            <svg class="bni-logo" viewBox="0 0 132 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bank BNI">
+              <path d="M12 31.5C21 20.5 34 11.5 47 9.5C37 14 27 22 21 31.5H12Z" fill="#F15A23"/>
+              <path d="M22.5 31.5C29.5 22.5 39 15.5 49 13C41.5 18.2 34.5 24.5 30 31.5H22.5Z" fill="#F7941D"/>
+              <text x="52" y="30" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-style="italic" font-size="25" letter-spacing="-0.5" fill="#005E6A">BNI</text>
+            </svg>
+          </div>
+          <div class="gift-card-info">
+            <p class="gift-bank">Bank BNI</p>
+            <p class="gift-num">No. Rekening <strong>2027104857</strong></p>
+            <p class="gift-owner">a.n <strong>Achmad Rozikin</strong></p>
+          </div>
+          <button class="copy-btn" type="button" data-copy="2027104857" data-label="BNI a.n Achmad Rozikin">
+            <span class="copy-text">Salin Nomor</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+    <!-- ==================== 7. DOA PENUTUP & BAGIKAN ==================== -->
+  <section class="panel panel-closing" id="closingStage" data-panel>
+    <div class="closing-bg">
+      <img src="assets/bg-joglo-framed.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="closing-veil"></div>
+
+    <div class="panel-inner closing-inner">
+      <div class="closing-card reveal-scale">
+        <img src="assets/butterfly-pair.webp" class="closing-butterfly" alt="" aria-hidden="true">
+        <p class="arabic">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+        <p class="dua">&ldquo;Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta menghimpun kalian berdua dalam kebaikan.&rdquo;</p>
+        <div class="card-sep"><i></i><span>❦</span><i></i></div>
+        <p class="closing-sub">KAMI YANG BERBAHAGIA</p>
+        <h3>Rozikin <span>&amp;</span> Reva</h3>
+        <p class="families">Kel. Bapak Kastunggal (Alm.) &amp; Ibu Fadillah<br>Kel. Bapak Abdul Kholiq (Alm.) &amp; Ibu Sami</p>
+
+        <div class="closing-actions">
+          <a class="wa-btn" id="waShareBtn" href="#" target="_blank" rel="noopener">Bagikan Undangan via WhatsApp</a>
+          <button class="replay-btn" id="replayIntroBtn" type="button">Putar Ulang Animasi Pembuka</button>
+        </div>
+      </div>
+      <footer class="site-foot">&copy; 2026 Achmad Rozikin &amp; Reva Dwi Anggun Prasasti</footer>
+    </div>
+  </section>
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
