@@ -1,66 +1,61 @@
-// Personalisasi nama tamu dari link: https://domain-anda.pages.dev/?to=Nama+Tamu
-const params = new URLSearchParams(window.location.search);
-const guestName = (params.get('to') || '').trim().slice(0, 100);
+const query = new URLSearchParams(location.search);
+const guest = (query.get("to") || "").trim().slice(0, 100);
+const guestNode = document.getElementById("guestCover");
+if (guestNode) guestNode.textContent = guest || "Tamu Undangan";
 
-// textContent mencegah nama tamu diperlakukan sebagai HTML.
-const guestElement = document.getElementById('guestCover');
-if (guestElement) guestElement.textContent = guestName || 'Tamu Undangan';
-
-// Buka undangan
-document.getElementById('openInvite')?.addEventListener('click', () => {
-  document.getElementById('cover')?.classList.add('hidden');
-  document.getElementById('invitation')?.classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+document.getElementById("openInvite")?.addEventListener("click", () => {
+  const cover = document.getElementById("cover");
+  const invitation = document.getElementById("invitation");
+  cover?.classList.add("cover-away");
+  window.setTimeout(() => {
+    if (cover) cover.style.display = "none";
+    invitation?.classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }, 420);
 });
 
-// Hitung mundur menuju akad: 20 Desember 2026
-const weddingDate = new Date('2026-12-20T00:00:00+07:00').getTime();
-function updateCountdown() {
-  const remaining = Math.max(0, weddingDate - Date.now());
+const weddingTime = new Date("2026-12-21T08:00:00+07:00").getTime();
+function tick(){
+  const left = Math.max(0, weddingTime - Date.now());
   const values = {
-    days: Math.floor(remaining / 86400000),
-    hours: Math.floor((remaining % 86400000) / 3600000),
-    minutes: Math.floor((remaining % 3600000) / 60000),
-    seconds: Math.floor((remaining % 60000) / 1000)
+    days: Math.floor(left/86400000),
+    hours: Math.floor((left%86400000)/3600000),
+    minutes: Math.floor((left%3600000)/60000),
+    seconds: Math.floor((left%60000)/1000)
   };
-  Object.entries(values).forEach(([id, value]) => {
-    const element = document.getElementById(id);
-    if (element) element.textContent = String(value).padStart(2, '0');
+  Object.entries(values).forEach(([key,val])=>{
+    const node=document.getElementById(key);
+    if(node) node.textContent=String(val).padStart(2,"0");
   });
 }
-updateCountdown();
-setInterval(updateCountdown, 1000);
+tick(); setInterval(tick,1000);
 
-// Musik gamelan: mulai hanya setelah pengunjung menekan tombol.
-let audio;
-let isPlaying = false;
-document.getElementById('musicToggle')?.addEventListener('click', async () => {
-  const label = document.querySelector('#musicToggle small');
-  if (!audio) {
-    audio = new Audio('/music.mp3');
-    audio.loop = true;
-  }
-  try {
-    if (isPlaying) {
-      audio.pause();
-      isPlaying = false;
-    } else {
-      await audio.play();
-      isPlaying = true;
-    }
-  } catch (error) {
-    isPlaying = false;
-    if (label) label.textContent = 'Musik tidak tersedia';
-    return;
-  }
-  if (label) label.textContent = isPlaying ? 'Musik: ON' : 'Musik: OFF';
+let audio=null, playing=false;
+document.getElementById("musicToggle")?.addEventListener("click",async()=>{
+  const label=document.querySelector("#musicToggle small");
+  if(!audio){audio=new Audio("/music.mp3");audio.loop=true;audio.volume=.45;}
+  try{
+    if(playing){audio.pause();playing=false;}
+    else{await audio.play();playing=true;}
+    if(label) label.textContent=playing?"Musik: ON":"Musik: OFF";
+  }catch(e){if(label)label.textContent="Musik tidak tersedia";}
 });
 
-// Bagikan undangan. Nama tamu ikut terbawa saat membagikan link.
-const shareLink = document.getElementById('waShare');
-if (shareLink) {
-  const personalizedUrl = new URL(window.location.href);
-  if (guestName) personalizedUrl.searchParams.set('to', guestName);
-  const message = `Undangan Pernikahan Rozikin & Reva${guestName ? ` untuk ${guestName}` : ''}: ${personalizedUrl.href}`;
-  shareLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+const share=document.getElementById("waShare");
+if(share){
+  const personalized=new URL(location.href);
+  if(guest) personalized.searchParams.set("to",guest);
+  const text=`Undangan Pernikahan Rozikin & Reva${guest?` untuk ${guest}`:""}: ${personalized.href}`;
+  share.href="https://wa.me/?text="+encodeURIComponent(text);
 }
+
+document.documentElement.classList.add("js-enabled");
+const reveals=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver((entries,obs)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
+    });
+  },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+  reveals.forEach((el,i)=>{el.style.setProperty("--reveal-delay",`${(i%3)*100}ms`);observer.observe(el);});
+}else{reveals.forEach(el=>el.classList.add("is-visible"));}
